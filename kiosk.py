@@ -17,30 +17,56 @@ print("=== 카페 키오스크 ===")
 for a in menus:
     print(f"{a["id"]}. {a["name"]} - {a["price"]}원")
 
-
 print("0. 결제하기")
 
 while True:
-    choice = int(input("메뉴 번호: 1"))
+    choice = int(input("메뉴 번호: "))
 
     # TODO 2. choice가 0이면 반복문을 종료하세요.
+
+    if choice == 0:
+        print("")
+        break
+    print(f"")
 
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
     selected = None
 
+
+
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
+
+
+
+
 
     # TODO 5. 수량을 입력받으세요.
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
 
+
+
+
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
+
+
+
     break  # TODO 1~6을 모두 완성한 뒤 이 줄을 지우세요. (무한 루프 방지용)
+
+
+
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
 
+
+
+
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+
+
+
+
