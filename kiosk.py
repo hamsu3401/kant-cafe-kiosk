@@ -28,6 +28,11 @@ while True:
 
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
     selected = None
+    
+    for menu in menus:
+        if menu["id"] == choice:
+            selected = menu["id"]
+
 
     
 
