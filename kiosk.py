@@ -10,6 +10,8 @@ menus = [
 
 cart = []  # 주문 내역을 담을 리스트
 
+
+
 print("=== 카페 키오스크 ===")
 
 # TODO 1. for문으로 menus를 돌면서 메뉴판을 출력하세요.
@@ -33,7 +35,7 @@ while True:
     
     for menu in menus:
         if menu["id"] == choice:
-            selected = menu["id"]
+            selected = menu
     
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
@@ -46,27 +48,40 @@ while True:
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
 
-    a = int(input("수량을 입력해 주세요."))
+    a = int(input("수량: "))
     
-    if a <= 0:
+    if a < 1:
         print("수량은 1개 이상이어야 합니다.")
- 
+        continue
+
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
 
-    cart.append({"name": menus[selected-1]["name"], "price": menus[selected-1]["price"], "count": a})
+  
+  
+    cart.append({"name": menus[selected["id"]-1]["name"], "price": menus[selected["id"]-1]["price"], "count": a})
 
 
 
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
 
+if len(cart) == 0:
+    print("주문 내역이 없습니다.")
 
+else:
+    print("===영수증===")
+    for a in cart:
+        b = a["price"]*a["count"]
+        print(f"{a["name"]} x {a["count"]} = {b}원")
+
+        b += b
+
+    print(f"합계: {b}원")
 
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
-
 
 
 
